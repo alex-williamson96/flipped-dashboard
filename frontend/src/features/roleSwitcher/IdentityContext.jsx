@@ -52,6 +52,10 @@ export function IdentityProvider({ children }) {
   )
 }
 
+// Co-located with its provider by design. Splitting it out purely to satisfy
+// Fast Refresh would churn the six modules that import it; the rule only
+// affects HMR granularity in dev, not correctness.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useIdentity() {
   return useContext(IdentityContext)
 }

@@ -23,7 +23,20 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'no-unused-vars': [
+        'error',
+        { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^_' },
+      ],
     },
+  },
+  {
+    // Vitest injects describe/it/expect as globals (test.globals in vite.config.js).
+    files: ['**/*.test.{js,jsx}', '**/__tests__/**/*.{js,jsx}', 'src/setupTests.js'],
+    languageOptions: { globals: globals.vitest },
+  },
+  {
+    // Build config files run in Node (ESM), not the browser.
+    files: ['*.config.js'],
+    languageOptions: { globals: globals.node },
   },
 ])

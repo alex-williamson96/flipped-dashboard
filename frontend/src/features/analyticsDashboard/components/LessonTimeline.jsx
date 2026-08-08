@@ -45,7 +45,7 @@ export default function LessonTimeline({ lessons, loading }) {
             <LabelList
               dataKey="patternFlag"
               position="top"
-              content={({ x, y, width, value }) => {
+              content={({ x, y, value }) => {
                 if (!value) return null
                 const text = value === 'LOW_COMPLETION_HIGH_SCORE' ? 'Review material?' : 'Address before test'
                 return (

@@ -15,7 +15,7 @@ export default function CloneModal({ courseId, onClose, onSuccess }) {
     try {
       const newCourse = await cloneCourse.mutateAsync({ courseId, term: term.trim() })
       onSuccess(newCourse)
-    } catch (_) {
+    } catch {
       // error displayed inline
     }
   }

@@ -21,7 +21,7 @@ export default function RoleSwitcher() {
     } else if (role === 'student' && !window.location.pathname.startsWith('/student')) {
       navigate('/student')
     }
-  }, [role, studentId])
+  }, [role, studentId, navigate])
 
   function handleStudentChange(e) {
     const selected = students?.find((s) => s.id === Number(e.target.value))

@@ -21,7 +21,7 @@ export default function ArchiveModal({ course, onClose }) {
         await cloneCourse.mutateAsync({ courseId: course.id, term: term.trim() })
       }
       onClose()
-    } catch (_) {
+    } catch {
       // error displayed inline
     }
   }

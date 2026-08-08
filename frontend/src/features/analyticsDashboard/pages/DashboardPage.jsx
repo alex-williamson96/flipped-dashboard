@@ -29,8 +29,13 @@ export default function DashboardPage() {
     sectionId: filters.sectionId,
   })
 
+  // These two seed default filters once async query data arrives. Deriving them
+  // during render is the idiomatic fix, but it would rework how all 12 reads of
+  // filters.courseId feed the five queries below. This page has no tests, so
+  // that refactor is deferred rather than made blind.
   useEffect(() => {
     if (courses && courses.length > 0 && !filters.courseId) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setFilters(f => ({ ...f, courseId: courses[0].id }))
     }
   }, [courses])
@@ -39,6 +44,7 @@ export default function DashboardPage() {
     if (filters.courseId !== autoSelectCourseRef.current && lessons && lessons.length > 0) {
       autoSelectCourseRef.current = filters.courseId
       const active = lessons.find(l => l.isActive) ?? lessons[0]
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setFilters(f => ({ ...f, lessonId: active.id }))
     }
   }, [filters.courseId, lessons])
